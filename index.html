@@ -62,7 +62,13 @@ table{border-collapse:collapse;width:100%;margin:10px 0 8px}
 td,th{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:top}
 th{font-size:14px;color:var(--mut);font-weight:600}
 td.n{color:var(--mut);width:2.6em;font-size:14px}
-td.mk{width:4.2em;white-space:nowrap;color:var(--mut);font-size:14px}
+td.mk{width:6.6em;white-space:nowrap}
+button.m{min-height:40px;min-width:40px;padding:0;margin-right:4px;background:transparent;color:var(--mut);border:1px solid var(--line);font-size:18px}
+button.m.y{background:var(--ok);color:#fff;border-color:var(--ok)}button.m.x{background:var(--red);color:#fff;border-color:var(--red)}
+input.ans{font:inherit;font-size:16px;width:100%;min-height:40px;padding:4px 8px;border:1px solid var(--line);border-radius:8px;background:transparent;color:inherit}
+tr.right input.ans{border-color:var(--ok);background:rgba(29,138,78,.12)}tr.wrong input.ans{border-color:var(--red);background:rgba(214,40,57,.1)}
+.fb{font-size:14px;font-weight:700}tr.right .fb{color:var(--ok)}tr.wrong .fb{color:var(--red)}
+.score{font-family:Archivo;font-size:22px;font-weight:800}
 td.sol{border-left:2px dashed var(--mut);font-weight:700;color:var(--blue);width:42%}
 :root[data-theme=dark] td.sol{color:#7cc0ff}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]) td.sol{color:#7cc0ff}}
@@ -75,7 +81,7 @@ td.sol{border-left:2px dashed var(--mut);font-weight:700;color:var(--blue);width
 .wl{min-width:9em;border-bottom:1px solid var(--mut)}
 .note{font-size:15px;color:var(--mut)}
 .done{color:var(--ok)}
-@media(max-width:600px){table{font-size:15px}td,th{padding:6px 4px}td.mk{display:none}}
+@media(max-width:600px){table{font-size:15px}td,th{padding:6px 4px}td.mk{width:auto}button.m{min-width:36px}}
 @media print{
  nav,.trainer,.noprint,header .plan{display:none!important}
  header{background:none;color:#000;padding:0}header p{color:#000}
@@ -86,6 +92,7 @@ td.sol{border-left:2px dashed var(--mut);font-weight:700;color:var(--blue);width
  .pb{break-before:page}
  td,th{padding:3px 6px}
  td.sol{color:#000}
+ input.ans{border:0;border-bottom:1px solid #000;border-radius:0}.fb{display:none}
  tr{break-inside:avoid}
 }
 </style>
@@ -131,7 +138,7 @@ td.sol{border-left:2px dashed var(--mut);font-weight:700;color:var(--blue);width
 
 <section id="boegen"><div class="wrap">
 <h2>Runde 1 · Tandembögen nach Themen</h2>
-<p style="max-width:70ch">Pro Block hast du etwa drei Minuten. Lies das deutsche Wort, sag das englische laut, dann deck auf. Setze ein ✓ oder ✗ in die Spalte daneben. Jedes ✗-Wort schreibst du einmal sauber auf, das kostet nur Sekunden und trainiert die Schreibweise für den Notfall.</p>
+<p style="max-width:70ch">Pro Block hast du etwa drei Minuten. Lies das deutsche Wort, sag das englische laut, dann deck auf. Klick auf ✓ oder ✗ in der Spalte daneben. Jedes ✗ landet automatisch im Fehlerstapel des Trainers. Jedes ✗-Wort schreibst du einmal sauber auf, das kostet nur Sekunden und trainiert die Schreibweise für den Notfall.</p>
 <div class="row noprint"><button id="tog" class="sec">Alle Lösungen zeigen</button><span class="note">Auf dem Bildschirm sind die Lösungen unscharf. Ein Klick deckt ein einzelnes Wort auf.</span></div>
 <div id="blocks" class="hide"></div>
 </div></section>
@@ -146,8 +153,10 @@ td.sol{border-left:2px dashed var(--mut);font-weight:700;color:var(--blue);width
 
 <section id="simulation" class="pb"><div class="wrap">
 <h2>Prüfungssimulation · 60 Wörter gemischt</h2>
-<p style="max-width:70ch">Nimm dir etwa zehn Sekunden pro Wort. Sag die Antwort laut. Fällt sie dir nicht ein, schreib sie auf die Linie, so wie in der echten Abfrage. Erst ganz am Ende vergleichst du mit der Musterlösung. Im Trainer kannst du dieselbe Liste als Stapel „Prüfungssimulation“ wählen.</p>
+<p style="max-width:70ch">Nimm dir etwa zehn Sekunden pro Wort. Sag die Antwort laut und tipp sie dann ins Feld. So übst du Aussprache und Schreibweise gleichzeitig, wie in der echten Abfrage. Erst ganz am Ende vergleichst du mit der Musterlösung. Im Trainer kannst du dieselbe Liste als Stapel „Prüfungssimulation“ wählen.</p>
 <table><thead><tr><th>Nr.</th><th>Deutsch</th><th>Deine Antwort</th></tr></thead><tbody id="sim"></tbody></table>
+<div class="row noprint"><button id="check">Antworten prüfen</button><button class="sec" id="simclear">Eingaben löschen</button><span class="score" id="score"></span></div>
+<p class="note noprint">Beim Prüfen werden Groß- und Kleinschreibung sowie ein fehlendes „to“ bei Verben nicht gewertet. Falsche Antworten kommen in den Fehlerstapel für den Endspurt.</p>
 </div></section>
 
 <section id="loesung" class="pb"><div class="wrap">
@@ -524,8 +533,12 @@ $("plan").innerHTML=PLAN.map((p,k)=>`<div class="ph" data-k="${k}"><b>${p[0]}–
 let n=0;
 $("blocks").innerHTML=ORDER.map((b,bi)=>{const ids=V.map((v,i)=>i).filter(i=>V[i][0]===b);
  const t=b==="Z"?"optional, wenn Zeit bleibt":`ca. 3 Minuten · Runde 1, Block ${bi+1} von 9`;
- return `<div class="blk"><h3><span class="tag">${b}</span>${esc(BLOCKS[b])} <small>${ids.length} Wörter · ${t}</small></h3><table><thead><tr><th>Nr.</th><th>Deutsch</th><th>✓ / ✗</th><th>Englisch (umknicken)</th></tr></thead><tbody>${ids.map(i=>{n++;const a=alts(i);return `<tr><td class="n">${n}</td><td>${esc(V[i][2])}</td><td class="mk">☐ ☐</td><td class="sol"><span>${esc(V[i][1])}${a.length?` <small style="font-weight:400">(auch: ${esc(a.join(", "))})</small>`:""}</span></td></tr>`}).join("")}</tbody></table></div>`}).join("");
-$("blocks").addEventListener("click",e=>{const s=e.target.closest("td.sol span");if(s)s.classList.toggle("r")});
+ return `<div class="blk"><h3><span class="tag">${b}</span>${esc(BLOCKS[b])} <small>${ids.length} Wörter · ${t}</small></h3><table><thead><tr><th>Nr.</th><th>Deutsch</th><th>✓ / ✗</th><th>Englisch (umknicken)</th></tr></thead><tbody>${ids.map(i=>{n++;const a=alts(i);return `<tr><td class="n">${n}</td><td>${esc(V[i][2])}</td><td class="mk"><button class="m" data-i="${i}" data-v="1" aria-label="gewusst">✓</button><button class="m" data-i="${i}" data-v="0" aria-label="nicht gewusst">✗</button></td><td class="sol"><span>${esc(V[i][1])}${a.length?` <small style="font-weight:400">(auch: ${esc(a.join(", "))})</small>`:""}</span></td></tr>`}).join("")}</tbody></table></div>`}).join("");
+$("blocks").addEventListener("click",e=>{const s=e.target.closest("td.sol span");if(s)s.classList.toggle("r");
+ const m=e.target.closest("button.m");if(!m)return;const en=V[m.dataset.i][1],v=m.dataset.v;
+ if(marks[en]===v)delete marks[en];else marks[en]=v;
+ if(marks[en]==="0")bad.add(en);else bad.delete(en);
+ ls.set("vokscot-marks",marks);paintMarks();saveBad()});
 $("tog").onclick=()=>{const h=$("blocks").classList.toggle("hide");$("tog").textContent=h?"Alle Lösungen zeigen":"Lösungen verdecken"};
 $("tog2").onclick=()=>{const h=$("solwrap").classList.toggle("hide");$("tog2").textContent=h?"Musterlösung aufdecken":"Musterlösung verdecken"};
 
@@ -534,7 +547,7 @@ $("conf").innerHTML=CONF.map(c=>`<tr><td><b>${esc(c[0])}</b></td><td><b>${esc(c[
 $("false").innerHTML=FALSE.map(f=>`<tr><td style="width:35%"><b>${esc(f[0])}</b></td><td>${esc(f[1])}</td></tr>`).join("");
 
 /* simulation */
-$("sim").innerHTML=SIM.map((i,k)=>`<tr><td class="n">${k+1}</td><td>${esc(V[i][2])}</td><td class="wl"></td></tr>`).join("");
+$("sim").innerHTML=SIM.map((i,k)=>`<tr id="sr${k}"><td class="n">${k+1}</td><td>${esc(V[i][2])}</td><td class="wl"><input class="ans" id="sim${k}" autocomplete="off" autocapitalize="off" spellcheck="false" lang="en" aria-label="Antwort ${k+1}"><div class="fb"></div></td></tr>`).join("");
 $("simsol").innerHTML=SIM.map((i,k)=>{const a=alts(i);return `<tr><td class="n">${k+1}</td><td>${esc(V[i][2])}</td><td class="sol"><span>${esc(V[i][1])}${a.length?` <small style="font-weight:400">(auch: ${esc(a.join(", "))})</small>`:""}</span></td></tr>`}).join("");
 $("solwrap").addEventListener("click",e=>{const s=e.target.closest("td.sol span");if(s)s.classList.toggle("r")});
 
@@ -542,6 +555,21 @@ $("solwrap").addEventListener("click",e=>{const s=e.target.closest("td.sol span"
 const ls={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
 let bad=new Set(ls.get("vokscot-bad",[]).filter(e=>V.some(v=>v[1]===e)));
 const saveBad=()=>{ls.set("vokscot-bad",[...bad]);$("sbad").textContent=bad.size};
+
+/* marks */
+let marks=ls.get("vokscot-marks",{});
+const paintMarks=()=>document.querySelectorAll("button.m").forEach(b=>{const v=marks[V[b.dataset.i][1]];b.classList.toggle("y",b.dataset.v==="1"&&v==="1");b.classList.toggle("x",b.dataset.v==="0"&&v==="0")});
+paintMarks();
+
+/* simulation check */
+const clean=s=>s.toLowerCase().replace(/\([^)]*\)/g,"").replace(/[’`]/g,"'").replace(/[^a-z' +-]/g," ").replace(/\bto\b/g," ").replace(/\s+/g," ").trim();
+const accepted=i=>[V[i][1],...alts(i)].flatMap(e=>[e,...e.split("/")]).map(clean);
+let simv=ls.get("vokscot-sim",{});
+SIM.forEach((i,k)=>{const f=$("sim"+k);f.value=simv[k]||"";f.addEventListener("input",()=>{simv[k]=f.value;ls.set("vokscot-sim",simv);$("sr"+k).className=""})});
+$("check").onclick=()=>{let r=0;SIM.forEach((i,k)=>{const v=clean($("sim"+k).value),ok=v&&accepted(i).includes(v),row=$("sr"+k);
+ row.className=ok?"right":"wrong";row.querySelector(".fb").textContent=ok?"richtig":"Lösung: "+V[i][1];
+ if(ok)r++;else bad.add(V[i][1])});saveBad();$("score").textContent=`${r} von ${SIM.length} richtig`};
+$("simclear").onclick=()=>{simv={};ls.set("vokscot-sim",simv);SIM.forEach((i,k)=>{$("sim"+k).value="";$("sr"+k).className="";$("sr"+k).querySelector(".fb").textContent=""});$("score").textContent=""};
 
 /* trainer */
 const MODES=[...ORDER.map(b=>[b,`Block ${b} · ${BLOCKS[b]}`]),["ALL","Alles gemischt (247)"],["SIM","Prüfungssimulation (60)"],["BAD","Fehlerstapel"]];
