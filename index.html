@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vokabeltraining Scotland</title>
+<meta name="claude:search" content="Ein 60-Minuten-Vokabeltraining für Englisch zum Thema Schottland mit rund 300 Wörtern aus dem Schulbuch. Man fragt sich selbst ab wie im Tandem, Deutsch vorne und Englisch verdeckt, mit Karteikarten-Trainer, Fehlerstapel, Timer, Verwechslungsliste und einer Prüfungssimulation mit Musterlösung. Druckbar als Faltbögen.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1626);--ink:light-dark(#0d1b2a,#eef3fa);--mut:light-dark(#53627a,#9fb0c8);--blue:#0058a8;--deep:light-dark(#003a75,#06213f);--gold:#ffc72c;--red:#d62839;--ok:#1d8a4e;--line:light-dark(#d5deea,#23374f);--card:light-dark(#f2f6fb,#122238)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,system-ui,sans-serif;line-height:1.08;margin:0 0 .4em}
+h1{font-size:clamp(32px,5vw,50px);font-weight:800}
+h2{font-size:clamp(26px,3.4vw,36px);font-weight:800;margin-top:.2em}
+h3{font-size:20px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+header{background:var(--deep);color:#fff;padding:36px 0 40px}
+header p{max-width:68ch;color:#d9e6f5}
+.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:32px;align-items:start}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}}
+.plan{display:grid;gap:8px;margin-top:18px}
+.ph{display:grid;grid-template-columns:72px minmax(0,1fr);gap:10px;align-items:stretch}
+.ph b{font-family:Archivo;font-size:15px;color:var(--gold);padding-top:8px}
+.ph div{background:rgba(255,255,255,.1);border-radius:10px;padding:8px 12px;font-size:15.5px;line-height:1.4}
+.ph div strong{display:block;color:#fff;font-size:16.5px}
+.ph.on div{background:var(--gold);color:#1a1300}.ph.on div strong{color:#1a1300}
+nav{position:sticky;top:0;z-index:5;background:var(--blue);}
+nav .scroll{display:flex;gap:4px;padding:6px 20px;max-width:1240px;margin:0 auto;white-space:nowrap}
+nav a{color:#fff;text-decoration:none;padding:10px 12px;border-radius:8px;font-weight:600;font-size:15px}
+nav a:hover,nav a:focus-visible{background:rgba(255,255,255,.18)}
+.scroll{overflow-x:auto}.scroll a{flex:none}
+html{scroll-padding-top:64px}
+section{padding:40px 0;border-bottom:1px solid var(--line)}
+.trainer{background:#fff;color:#0d1b2a;border-radius:18px;padding:20px;box-shadow:0 18px 50px rgba(0,0,0,.35)}
+:root[data-theme=dark] .trainer{background:#132a46;color:#eef3fa}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .trainer{background:#132a46;color:#eef3fa}}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+select,button{font:inherit;font-size:16px;min-height:44px;border-radius:10px}
+select{padding:0 10px;border:1px solid #9fb0c8;background:inherit;color:inherit;max-width:100%}
+button{border:0;padding:0 16px;font-weight:700;cursor:pointer;background:var(--blue);color:#fff}
+button.sec{background:transparent;color:inherit;border:1px solid #9fb0c8}
+button.ok{background:var(--ok)}button.no{background:var(--red)}
+button:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.card{margin:16px 0;border-radius:14px;background:var(--card);padding:26px 18px;text-align:center;min-height:190px;display:flex;flex-direction:column;justify-content:center;gap:10px}
+:root .trainer .card{background:light-dark(#eef4fb,#0d1e33)}
+.de{font-family:Archivo;font-weight:700;font-size:clamp(22px,3.2vw,30px);line-height:1.2}
+.en{font-size:clamp(22px,3vw,28px);font-weight:700;color:var(--blue)}
+:root[data-theme=dark] .en{color:#7cc0ff}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .en{color:#7cc0ff}}
+.alt{font-size:15px;color:var(--mut)}
+.meta{font-size:14px;color:var(--mut)}
+.stat{display:flex;gap:14px;flex-wrap:wrap;font-size:15px}
+.stat span b{font-family:Archivo;font-size:20px}
+.timer{font-family:Archivo;font-size:28px;font-weight:800;color:var(--gold)}
+.strat{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:18px}
+.strat div{background:var(--card);border-radius:14px;padding:18px}
+.strat h3{color:var(--blue)}
+table{border-collapse:collapse;width:100%;margin:10px 0 8px}
+td,th{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:top}
+th{font-size:14px;color:var(--mut);font-weight:600}
+td.n{color:var(--mut);width:2.6em;font-size:14px}
+td.mk{width:4.2em;white-space:nowrap;color:var(--mut);font-size:14px}
+td.sol{border-left:2px dashed var(--mut);font-weight:700;color:var(--blue);width:42%}
+:root[data-theme=dark] td.sol{color:#7cc0ff}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) td.sol{color:#7cc0ff}}
+.hide td.sol span{filter:blur(7px);cursor:pointer;user-select:none}
+.hide td.sol span.r{filter:none}
+.blk{margin-top:30px}
+.blk h3{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.blk h3 small{font-family:"Source Sans 3";font-weight:400;color:var(--mut);font-size:15px}
+.tag{background:var(--gold);color:#1a1300;border-radius:6px;padding:2px 8px;font-size:15px}
+.wl{min-width:9em;border-bottom:1px solid var(--mut)}
+.note{font-size:15px;color:var(--mut)}
+.done{color:var(--ok)}
+@media(max-width:600px){table{font-size:15px}td,th{padding:6px 4px}td.mk{display:none}}
+@media print{
+ nav,.trainer,.noprint,header .plan{display:none!important}
+ header{background:none;color:#000;padding:0}header p{color:#000}
+ body{font-size:11.5pt;background:#fff;color:#000}
+ section{padding:10px 0;border:0}
+ .hide td.sol span{filter:none}
+ .blk{break-before:page;margin-top:0}
+ .pb{break-before:page}
+ td,th{padding:3px 6px}
+ td.sol{color:#000}
+ tr{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<header>
+<div class="wrap hero">
+<div>
+<h1>Unit 1 Scotland in 60 Minuten</h1>
+<p>Du hörst Deutsch und sprichst Englisch, genau wie in der Abfrage. Der Trainer rechts ist dein Tandempartner. Er zeigt dir das deutsche Wort, du sagst die Lösung laut und deckst erst danach auf. Alle 247 Wörter aus den Tabellen sind drin, dazu 54 Wörter aus den Info-Kästen als Zusatz.</p>
+<div class="plan" id="plan"></div>
+</div>
+<div class="trainer" id="tr">
+<div class="row" style="justify-content:space-between">
+<span class="timer" id="clock">60:00</span>
+<span class="row"><button id="tgo">Timer starten</button><button class="sec" id="treset">Zurücksetzen</button></span>
+</div>
+<div class="row" style="margin-top:12px"><label for="mode" class="meta">Stapel</label><select id="mode"></select></div>
+<div class="card" id="card" aria-live="polite">
+<div class="meta" id="cmeta"></div>
+<div class="de" id="cde"></div>
+<div class="en" id="cen"></div>
+<div class="alt" id="calt"></div>
+</div>
+<div class="row" id="b1"><button id="show" style="flex:1">Lösung zeigen (Leertaste)</button></div>
+<div class="row" id="b2" hidden><button class="no" id="bno" style="flex:1">Nicht gewusst (N)</button><button class="ok" id="bok" style="flex:1">Gewusst (J)</button></div>
+<div class="stat" style="margin-top:12px"><span>Übrig <b id="sleft">0</b></span><span>Gewusst <b id="sok">0</b></span><span>Fehlerstapel <b id="sbad">0</b></span><button class="sec" id="clr" style="margin-left:auto;min-height:36px;font-size:14px">Fehlerstapel leeren</button></div>
+</div>
+</div>
+</header>
+<nav><div class="scroll"><a href="#strategie">Strategie</a><a href="#boegen">Runde 1 Tandembögen</a><a href="#runde2">Runde 2 Verwechslungen</a><a href="#simulation">Prüfungssimulation</a><a href="#loesung">Musterlösung</a></div></nav>
+
+<section id="strategie"><div class="wrap">
+<h2>Warum diese Strategie</h2>
+<p style="max-width:70ch">Gruppieren lohnt sich, aber nach Themen und nicht nach ähnlicher Bedeutung. Wörter, die fast dasselbe bedeuten, stören sich gegenseitig, wenn man sie gleichzeitig neu lernt. Deshalb stehen zum Beispiel <i>grim</i> und <i>appalling</i> oder <i>to deter</i> und <i>to discourage</i> in verschiedenen Blöcken und werden erst in Runde 2 bewusst gegenübergestellt.</p>
+<div class="strat">
+<div><h3>Abrufen statt Lesen</h3><p>Du deckst die Lösung immer erst auf, nachdem du laut geantwortet hast. Das Erinnern selbst festigt das Wort, bloßes Durchlesen bringt viel weniger.</p></div>
+<div><h3>Fehler kommen wieder</h3><p>Ein Wort, das du nicht wusstest, taucht nach wenigen Karten erneut auf und landet im Fehlerstapel. So übst du die schwierigen Wörter mehrmals mit Abstand und verschwendest keine Zeit mit denen, die schon sitzen.</p></div>
+<div><h3>Zum Schluss gemischt</h3><p>Der Lehrer fragt nicht nach Themen sortiert. Die Prüfungssimulation mischt deshalb alle Blöcke. Was du mündlich nicht weißt, schreibst du sofort auf, damit auch dein Notfallplan geübt ist.</p></div>
+</div>
+<p class="note noprint">Zum Ausdrucken nutze die Druckfunktion deines Browsers. Jeder Block kommt auf eine eigene Seite. Falte das Blatt an der gestrichelten Linie nach hinten, dann ist die englische Spalte verdeckt und du hast einen klassischen Tandembogen.</p>
+</div></section>
+
+<section id="boegen"><div class="wrap">
+<h2>Runde 1 · Tandembögen nach Themen</h2>
+<p style="max-width:70ch">Pro Block hast du etwa drei Minuten. Lies das deutsche Wort, sag das englische laut, dann deck auf. Setze ein ✓ oder ✗ in die Spalte daneben. Jedes ✗-Wort schreibst du einmal sauber auf, das kostet nur Sekunden und trainiert die Schreibweise für den Notfall.</p>
+<div class="row noprint"><button id="tog" class="sec">Alle Lösungen zeigen</button><span class="note">Auf dem Bildschirm sind die Lösungen unscharf. Ein Klick deckt ein einzelnes Wort auf.</span></div>
+<div id="blocks" class="hide"></div>
+</div></section>
+
+<section id="runde2" class="pb"><div class="wrap">
+<h2>Runde 2 · Fehlerstapel und Verwechslungsgefahr</h2>
+<p style="max-width:70ch">Wähle im Trainer den Fehlerstapel und geh ihn durch, bis er leer ist. Danach sprich die folgenden Paare laut durch. Wenn der Lehrer das deutsche Wort nennt, ist meist jede der beiden Antworten richtig, aber du solltest den Unterschied kennen.</p>
+<table><thead><tr><th>Deutsch</th><th>Englisch 1</th><th>Englisch 2</th></tr></thead><tbody id="conf"></tbody></table>
+<h3 style="margin-top:26px">Falsche Freunde und Stolperfallen</h3>
+<table><tbody id="false"></tbody></table>
+</div></section>
+
+<section id="simulation" class="pb"><div class="wrap">
+<h2>Prüfungssimulation · 60 Wörter gemischt</h2>
+<p style="max-width:70ch">Nimm dir etwa zehn Sekunden pro Wort. Sag die Antwort laut. Fällt sie dir nicht ein, schreib sie auf die Linie, so wie in der echten Abfrage. Erst ganz am Ende vergleichst du mit der Musterlösung. Im Trainer kannst du dieselbe Liste als Stapel „Prüfungssimulation“ wählen.</p>
+<table><thead><tr><th>Nr.</th><th>Deutsch</th><th>Deine Antwort</th></tr></thead><tbody id="sim"></tbody></table>
+</div></section>
+
+<section id="loesung" class="pb"><div class="wrap">
+<h2>Musterlösung zur Prüfungssimulation</h2>
+<p class="note">Wo mehrere Wörter dieselbe deutsche Bedeutung haben, steht die zweite richtige Antwort dahinter.</p>
+<div class="row noprint"><button id="tog2" class="sec">Musterlösung aufdecken</button></div>
+<div id="solwrap" class="hide"><table><thead><tr><th>Nr.</th><th>Deutsch</th><th>Englisch</th></tr></thead><tbody id="simsol"></tbody></table></div>
+<p class="note">Quelle aller Vokabeln ist die PDF Vokabeln_Matthias (Buchseiten 157 bis 171). Wenn eine Lösung im Buch anders steht, gilt das Buch.</p>
+</div></section>
+<script>
+const BLOCKS={
+A:"Geschichte & Herkunft",
+B:"Schottlands Natur und Wetter",
+C:"Geschichten, Mythen & Spuk",
+D:"Gefühle, Eigenschaften & Urteile",
+E:"Gesellschaft, Politik & Medien",
+F:"Wirtschaft, Arbeit & Technik",
+G:"Musik, Kunst & Kultur",
+L:"Sprache & Literatur",
+H:"Alltag, Dinge und Tätigkeiten",
+Z:"Zusatzwörter aus den Info-Kästen"};
+const V=[
+["A","to descend from","abstammen von; herstammen von"],
+["A","relative","Verwandte/-r"],
+["A","to pledge allegiance","Treueschwur leisten"],
+["A","to pledge","geloben"],
+["A","loyalty","Treue; Loyalität"],
+["A","surname","Nachname"],
+["A","heiress","Erbin"],
+["A","alliance","Allianz; Bündnis"],
+["A","rebel","Rebell/-in; Aufständische/-r"],
+["A","enlightenment","Aufklärung; Erleuchtung"],
+["A","reason","Vernunft; Verstand"],
+["A","to proclaim","verkünden; erklären; ausrufen"],
+["A","remains (pl)","Überreste; Überbleibsel"],
+["A","to pass away","versterben; entschlafen"],
+["A","suffragette","Frauenrechtlerin"],
+["A","bravery","Tapferkeit; Mut"],
+["A","exceptional","Ausnahme-; außergewöhnlich"],
+["A","fateful","schicksalhaft; verhängnisvoll"],
+["A","graveyard","Friedhof"],
+["A","weaver","Weber/-in"],
+["A","to associate sth with sth","etw. mit etw. in Verbindung bringen"],
+["A","census","Zählung; Volkszählung"],
+["A","encounter","Begegnung; Zusammentreffen"],
+["A","similarity","Ähnlichkeit; Gemeinsamkeit"],
+["A","pidgin","Pidgin (Mischsprache)"],
+["A","pluralistic","pluralistisch; vielfältig"],
+["A","mutual","gegenseitig"],
+["A","Scot","Schotte/Schottin"],
+["A","Scots","Schottisch (Dialekt)"],
+["A","Caledonian","schottisch (gehobenes Wort)"],
+["A","Glaswegian","aus Glasgow"],
+["A","inhabitant","Einwohner/-in; Bewohner/-in"],
+["B","rainbow","Regenbogen"],
+["B","tartan","Schottenkaro; karierter Schottenstoff"],
+["B","loch","See (in Schottland)"],
+["B","to tower","hoch aufragen"],
+["B","cottage","Landhaus; Hütte"],
+["B","isolated","abgelegen; abgeschieden; isoliert"],
+["B","exposed","ungeschützt; exponiert"],
+["B","exposure","Aussetzung; Ausgesetztsein"],
+["B","gale","Sturm; Orkan"],
+["B","midge","Mücke"],
+["B","stream","Bach"],
+["B","to flow","fließen; strömen"],
+["B","shore","Ufer; Küste"],
+["B","butterfly","Schmetterling"],
+["B","oak","Eiche"],
+["B","hazard","Gefahr; Risiko"],
+["B","hectare","Hektar"],
+["B","hump","Buckel; Höcker"],
+["B","to row","rudern"],
+["B","to drip","tropfen"],
+["B","stick","Stock; Stange"],
+["B","fence","Zaun"],
+["B","rail","Schiene; Geländer"],
+["B","solar panel","Sonnenkollektor"],
+["B","wind turbine","Windturbine"],
+["B","waterproof","wasserdicht"],
+["C","myth","Mythos; Legende"],
+["C","mythical creature","Fabelwesen"],
+["C","fairy","Fee"],
+["C","enchanted","verzaubert"],
+["C","to haunt","spuken in; heimsuchen"],
+["C","holy","heilig"],
+["C","force","Kraft; Macht"],
+["C","remote","abgelegen; weit entfernt"],
+["C","abandoned","aufgegeben; verlassen"],
+["C","to disintegrate","zerfallen; zerbrechen"],
+["C","inexplicable","unerklärlich"],
+["C","to flicker","flackern; flimmern"],
+["C","curtain","Vorhang"],
+["C","glance","Blick"],
+["C","to drag","schleifen; ziehen; schleppen"],
+["C","to stalk","stolzieren; marschieren"],
+["C","to crouch","hocken; sich niederkauern"],
+["C","to lean","lehnen"],
+["C","to plunge in","sich hineinstürzen"],
+["C","to toss","werfen; stoßen"],
+["C","to strike","treffen"],
+["C","to prove","beweisen"],
+["C","doubt","Zweifel"],
+["C","dreary","trostlos"],
+["C","despair","Hoffnungslosigkeit; Verzweiflung"],
+["C","to come to one's mind","in den Sinn kommen; einfallen"],
+["D","mischievous","schelmisch; boshaft"],
+["D","content","zufrieden"],
+["D","to reassure","beruhigen; beschwichtigen"],
+["D","to cope with","bewältigen; fertig werden mit"],
+["D","to sadden","traurig machen; bekümmern"],
+["D","grim","entsetzlich; grausam"],
+["D","vibrant","dynamisch; lebhaft; pulsierend"],
+["D","to discourage","abschrecken; entmutigen"],
+["D","to daunt","einschüchtern"],
+["D","to mock","spotten; höhnen"],
+["D","hassle","Schikane; Schwierigkeit"],
+["D","ridiculous","lächerlich"],
+["D","fancy","schick; ausgefallen"],
+["D","casual","zufällig; gelegentlich"],
+["D","beneficial","nützlich"],
+["D","intriguing","faszinierend"],
+["D","to engage","faszinieren; begeistern"],
+["D","lopsided","schief; nach einer Seite hängend"],
+["D","fairly","ziemlich; recht"],
+["D","sole","einzig; alleinig"],
+["D","reward","Belohnung; Preis"],
+["D","downside","Kehrseite; Schattenseite"],
+["D","to detract","mindern; schmälern"],
+["D","to complement","abrunden; ergänzen"],
+["D","to prompt","veranlassen; auffordern"],
+["D","to range (from … to …)","sich erstrecken (von … bis …)"],
+["D","blunt","stumpf"],
+["D","corrugated","gewellt"],
+["D","upside down","verkehrt herum; auf dem Kopf stehend"],
+["E","LGBTQIA+","Abkürzung für Lesbisch, Schwul, Bisexuell, Transgender, Queer, Intersexuell, Asexuell und andere"],
+["E","excess mortality","Übersterblichkeit"],
+["E","housing","Unterkunft; Wohnungsbeschaffung"],
+["E","majority","Mehrheit; Mehrzahl"],
+["E","bourgeois","bürgerlich"],
+["E","appalling","entsetzlich; schrecklich"],
+["E","unprecedented","beispiellos; noch nie da gewesen"],
+["E","to deter","abschrecken; jdn. davon abhalten, etw. zu tun"],
+["E","coverage","Berichterstattung"],
+["E","to censor","zensieren"],
+["E","welfare","Sozialhilfe"],
+["E","mental health","seelische Gesundheit"],
+["E","initiative","Initiative; Aktion"],
+["E","to uphold","aufrechterhalten; wahren"],
+["E","impartial","unparteiisch; unvoreingenommen"],
+["E","crisis (pl crises)","Krise"],
+["E","to loom","sich abzeichnen"],
+["E","eating disorder","Essstörung"],
+["E","to reform","reformieren"],
+["E","to cast one's vote","die Stimme abgeben"],
+["E","to convict","verurteilen"],
+["E","on remand","in Untersuchungshaft"],
+["E","burglar","Einbrecher/-in"],
+["E","ambassador","Botschafter/-in"],
+["E","to champion","eintreten für; unterstützen; verfechten"],
+["E","councillor","Gemeinderat/-rätin; Stadtrat/-rätin"],
+["E","consultation","Beratung; Besprechung"],
+["E","to resolve","lösen; klären"],
+["E","proposal","Vorschlag; Entwurf; Gesetzesvorlage"],
+["E","interviewee","Befragte/-r; Interviewte/-r"],
+["E","devolution","Dezentralisierung; Delegierung"],
+["E","proportional","Verhältnis-; Anteils-"],
+["E","electoral system","Wahlsystem"],
+["E","fiscal commission","Finanzausschuss"],
+["E","contribution","Beitrag; Beteiligung"],
+["E","influential","einflussreich; maßgebend"],
+["F","philosopher","Philosoph/-in"],
+["F","economist","Betriebswirt/-in; Wirtschaftsexperte/-expertin"],
+["F","to advance","voranbringen; vorantreiben"],
+["F","engine","Motor; Maschine"],
+["F","refrigerator","Kühlschrank"],
+["F","balloon","Ballon"],
+["F","proof","Beweis"],
+["F","cloth","Stoff; Tuch; Gewebe"],
+["F","furnace","Hochofen; Schmelzofen"],
+["F","iron","Eisen"],
+["F","mill","Fabrik"],
+["F","to invest","investieren"],
+["F","fund","Fonds"],
+["F","campaign","Kampagne; Aktion"],
+["F","backlog","Rückstand"],
+["F","graduate","Hochschulabsolvent/-in"],
+["F","to get in touch (with)","kontaktieren; in Verbindung treten (mit)"],
+["F","partnership","Partnerschaft"],
+["F","to distribute","verteilen; aufteilen"],
+["F","distribution","Verteilung; Aufteilung"],
+["F","workload","Arbeitspensum"],
+["F","correspondence","Korrespondenz; Schriftwechsel"],
+["F","to meet / to miss a deadline","einen (Abgabe-)Termin einhalten / verpassen"],
+["F","management","Management; Verwaltung"],
+["F","flagship project","Vorzeigeprojekt"],
+["F","to sustain","(am Leben) erhalten"],
+["F","range","Sortiment; Palette"],
+["F","foundation","Stiftung; Gründung"],
+["F","strategy","Strategie"],
+["F","rate","Rate; Quote"],
+["F","enterprise","Unternehmen; Firma"],
+["F","decline","Rückgang; Abnahme; Niedergang"],
+["F","loss","Verlust"],
+["G","(song) lyrics (pl)","Liedtext"],
+["G","pipe","Dudelsackpfeife"],
+["G","verse","Vers; Strophe"],
+["G","vocals (pl)","Gesang"],
+["G","dynamics (no pl)","Dynamik"],
+["G","to interpret","interpretieren"],
+["G","fringe","Rand-; Alternativ-"],
+["G","exhibition","Ausstellung; Vorführung"],
+["G","up-and-coming","aufstrebend; vielversprechend"],
+["G","to flock","(scharenweise) strömen"],
+["G","venue","Austragungsort; Veranstaltungsort"],
+["G","spread","Ausbreitung; Verbreitung; Spannweite"],
+["G","to inspire","inspirieren; anregen"],
+["G","to showcase","ausstellen"],
+["G","artwork","Illustrationen; Bebilderung"],
+["G","copyright","Urheberrecht; Copyright"],
+["G","folk music","traditionelle Musik"],
+["G","arrangement","Arrangement; Orchestrierung"],
+["G","to incorporate","einfügen; aufnehmen"],
+["G","tune","Melodie; Ton"],
+["G","counterpoint","Kontrapunkt; Gegenbild"],
+["G","extracurricular","außerhalb des Lehrplans"],
+["L","oral","mündlich"],
+["L","difficulty","Schwierigkeit"],
+["L","to simplify","vereinfachen"],
+["L","bilingual","zweisprachig"],
+["L","abbreviation","Abkürzung"],
+["L","part of speech","Wortart; Wortklasse"],
+["L","to cross-check","die Gegenprobe machen; vergleichend überprüfen"],
+["L","to pronounce","aussprechen"],
+["L","idiom","Redewendung; besondere Ausdrucksweise"],
+["L","etymology (no pl)","Etymologie"],
+["L","thesaurus (pl thesauri)","Synonymwörterbuch"],
+["L","to type","tippen"],
+["L","inverted comma","Anführungszeichen"],
+["L","column","Spalte"],
+["L","simile","Vergleich"],
+["L","metaphor","Metapher"],
+["L","characterisation","Beschreibung; Personenbeschreibung; Charakterisierung"],
+["L","proposition","Aussage; These"],
+["L","poet","Dichter/-in"],
+["L","poetry","Poesie; Dichtkunst"],
+["L","stanza","Strophe"],
+["H","to chop","hacken; klein schneiden"],
+["H","to dine","zu Abend essen"],
+["H","to sip","nippen; schluckweise trinken"],
+["H","department","Abteilung"],
+["H","pile","Stapel; Haufen"],
+["H","pub","Kneipe; Gasthaus"],
+["H","due to","aufgrund; durch"],
+["H","to stock up","sich eindecken"],
+["H","slot","Schlitz"],
+["H","despite","trotz"],
+["H","bill","Rechnung"],
+["H","provisions (pl)","Vorräte"],
+["H","assortment (of)","Sortiment (von); Auswahl (an)"],
+["H","cutlery (no pl)","Besteck"],
+["H","penknife (pl penknives)","Taschenmesser"],
+["H","stove","Ofen; Herd"],
+["H","tin","Dose; Büchse"],
+["H","counter","Theke; Tresen; Schalter"],
+["H","hose","Schlauch; Strumpf"],
+["H","belly","Bauch"],
+["H","basement","Kellergeschoss; Untergeschoss"],
+["H","afterwards","danach; hinterher"],
+["Z","heyday","Höhepunkt; Blütezeit"],
+["Z","to date from","stammen aus"],
+["Z","to hand sth down","weitergeben"],
+["Z","to inherit","erben"],
+["Z","inheritance","Erbe"],
+["Z","to abolish","abschaffen"],
+["Z","to emerge","auftauchen"],
+["Z","to evolve","sich entwickeln"],
+["Z","gentry","niederer Adel"],
+["Z","nobility","Adel"],
+["Z","peasant","Kleinbauer/-bäuerin"],
+["Z","serf","Leibeigene/-r"],
+["Z","to assassinate","ermorden"],
+["Z","assassination","Attentat"],
+["Z","armed","bewaffnet"],
+["Z","to imprison","verhaften; inhaftieren"],
+["Z","to riot","randalieren"],
+["Z","evidence","Beweis; Beleg"],
+["Z","factory","Fabrik"],
+["Z","steel","Stahl"],
+["Z","workforce","Arbeitskräfte"],
+["Z","haggis","gefüllter Schafsmagen"],
+["Z","neeps","Steckrüben"],
+["Z","tossing the caber","Baumstammwerfen"],
+["Z","tug of war","Tauziehen"],
+["Z","self-conscious","befangen"],
+["Z","courageous","mutig"],
+["Z","daring","kühn"],
+["Z","open-minded","aufgeschlossen"],
+["Z","affectionate","liebevoll"],
+["Z","spooky","unheimlich"],
+["Z","cheerful","heiter"],
+["Z","to tremble","zittern"],
+["Z","anxious","ängstlich"],
+["Z","furious","wütend"],
+["Z","overjoyed","überglücklich"],
+["Z","untroubled","unbeschwert"],
+["Z","thrilled","aufgeregt; begeistert"],
+["Z","harp","Harfe"],
+["Z","fiddle","Geige"],
+["Z","chord","Akkord"],
+["Z","to hum","summen"],
+["Z","to whistle","pfeifen"],
+["Z","to accelerate","beschleunigen"],
+["Z","constitution","Verfassung"],
+["Z","amendment","Verfassungszusatz"],
+["Z","bill (law)","Gesetzentwurf"],
+["Z","to stand for election","kandidieren"],
+["Z","suffrage","Wahlrecht; Stimmrecht"],
+["Z","foreign affairs","Außenpolitik"],
+["Z","opponent","Gegner/-in"],
+["Z","to negotiate","verhandeln"],
+["Z","consequently","folglich"],
+["Z","to advocate","befürworten"]
+];
+const CONF=[
+["abschrecken","to deter","jdn. davon abhalten, etwas zu tun (Krieg, Waffen)","to discourage","entmutigen, von etwas abraten"],
+["entsetzlich","grim","grausam, düster (grim reality)","appalling","schrecklich, empörend (appalling conditions)"],
+["abgelegen","remote","weit entfernt","isolated","abgeschieden, isoliert"],
+["Strophe","verse","Strophe eines Liedes","stanza","Strophe eines Gedichts"],
+["Beweis","proof","Nomen, Verb heißt to prove","evidence","Beleg (Nomen, unzählbar)"],
+["Sortiment","range","Produktpalette einer Marke","assortment (of)","Auswahl an Dingen im Laden"],
+["Schwierigkeit","difficulty","allgemein","hassle","Ärger, lästige Mühe"],
+["Aktion","initiative","Initiative gegen etwas","campaign","Kampagne, Werbeaktion"],
+["Fabrik","mill","Textil- oder Stahlfabrik","factory","allgemein"],
+["Vorschlag oder Aussage","proposal","Vorschlag, Gesetzesvorlage","proposition","Aussage, These (falscher Freund!)"],
+["trostlos und düster","dreary","trostlos","dull","trüb, langweilig"],
+["Verteilung","distribution","Nomen","to distribute","Verb (verteilen)"],
+];
+const FALSE=[
+["casual","heißt zufällig, gelegentlich (nicht kausal)"],
+["content","als Adjektiv heißt es zufrieden, Betonung hinten [kən'tent]"],
+["sole","heißt einzig (nicht Sohle)"],
+["fairly","heißt ziemlich (nicht fair)"],
+["fancy","heißt schick, ausgefallen"],
+["to strike","heißt treffen (Vergangenheit struck)"],
+["mill","heißt hier Fabrik (nicht nur Mühle)"],
+["hose","heißt Schlauch (nicht Hose)"],
+["to pronounce / pronunciation","Achtung Schreibung, im Nomen fällt das o weg"],
+["rebel / to rebel","Nomen vorne betont ['rebl], Verb hinten [rɪ'bel]"],
+["loch","ch wie im deutschen Bach"],
+["spread","reimt sich auf bread und head"]
+];
+</script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const ORDER=["A","B","C","D","E","F","G","L","H","Z"];
+const norm=t=>t.replace(/\([^)]*\)/g,"").trim().toLowerCase();
+const terms=V.map(v=>v[2].split(/;|\//).map(norm).filter(t=>t.length>2&&!t.startsWith("-")));
+const alts=i=>V.map((v,j)=>j!==i&&terms[j].some(t=>terms[i].includes(t))?v[1]:null).filter(Boolean);
+
+/* seeded shuffle */
+let seed=20261217;const rnd=()=>{seed=(seed*1103515245+12345)%2147483648;return seed/2147483648};
+const shuf=(a,r=Math.random)=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const main=V.map((v,i)=>i).filter(i=>V[i][0]!=="Z");
+const SIM=shuf(main,rnd).slice(0,60);
+
+/* plan */
+const PLAN=[[0,2,"Start","Timer starten und im Trainer Block A wählen."],[2,29,"Runde 1 · Themenblöcke","Neun Blöcke mit je drei Minuten. Laut antworten, aufdecken, ehrlich bewerten."],[29,40,"Runde 2 · Fehlerstapel","Alle nicht gewussten Wörter, bis der Stapel leer ist. Danach die Verwechslungspaare laut durchsprechen."],[40,52,"Prüfungssimulation","60 gemischte Wörter wie beim Lehrer. Was mündlich nicht kommt, wird aufgeschrieben."],[52,60,"Endspurt","Die Fehler aus der Simulation ein letztes Mal. Wer fertig ist, nimmt den Zusatzblock."]];
+$("plan").innerHTML=PLAN.map((p,k)=>`<div class="ph" data-k="${k}"><b>${p[0]}–${p[1]}′</b><div><strong>${esc(p[2])}</strong>${esc(p[3])}</div></div>`).join("");
+
+/* blocks */
+let n=0;
+$("blocks").innerHTML=ORDER.map((b,bi)=>{const ids=V.map((v,i)=>i).filter(i=>V[i][0]===b);
+ const t=b==="Z"?"optional, wenn Zeit bleibt":`ca. 3 Minuten · Runde 1, Block ${bi+1} von 9`;
+ return `<div class="blk"><h3><span class="tag">${b}</span>${esc(BLOCKS[b])} <small>${ids.length} Wörter · ${t}</small></h3><table><thead><tr><th>Nr.</th><th>Deutsch</th><th>✓ / ✗</th><th>Englisch (umknicken)</th></tr></thead><tbody>${ids.map(i=>{n++;const a=alts(i);return `<tr><td class="n">${n}</td><td>${esc(V[i][2])}</td><td class="mk">☐ ☐</td><td class="sol"><span>${esc(V[i][1])}${a.length?` <small style="font-weight:400">(auch: ${esc(a.join(", "))})</small>`:""}</span></td></tr>`}).join("")}</tbody></table></div>`}).join("");
+$("blocks").addEventListener("click",e=>{const s=e.target.closest("td.sol span");if(s)s.classList.toggle("r")});
+$("tog").onclick=()=>{const h=$("blocks").classList.toggle("hide");$("tog").textContent=h?"Alle Lösungen zeigen":"Lösungen verdecken"};
+$("tog2").onclick=()=>{const h=$("solwrap").classList.toggle("hide");$("tog2").textContent=h?"Musterlösung aufdecken":"Musterlösung verdecken"};
+
+/* confusions */
+$("conf").innerHTML=CONF.map(c=>`<tr><td><b>${esc(c[0])}</b></td><td><b>${esc(c[1])}</b><br><span class="note">${esc(c[2])}</span></td><td><b>${esc(c[3])}</b><br><span class="note">${esc(c[4])}</span></td></tr>`).join("");
+$("false").innerHTML=FALSE.map(f=>`<tr><td style="width:35%"><b>${esc(f[0])}</b></td><td>${esc(f[1])}</td></tr>`).join("");
+
+/* simulation */
+$("sim").innerHTML=SIM.map((i,k)=>`<tr><td class="n">${k+1}</td><td>${esc(V[i][2])}</td><td class="wl"></td></tr>`).join("");
+$("simsol").innerHTML=SIM.map((i,k)=>{const a=alts(i);return `<tr><td class="n">${k+1}</td><td>${esc(V[i][2])}</td><td class="sol"><span>${esc(V[i][1])}${a.length?` <small style="font-weight:400">(auch: ${esc(a.join(", "))})</small>`:""}</span></td></tr>`}).join("");
+$("solwrap").addEventListener("click",e=>{const s=e.target.closest("td.sol span");if(s)s.classList.toggle("r")});
+
+/* storage */
+const ls={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
+let bad=new Set(ls.get("vokscot-bad",[]).filter(e=>V.some(v=>v[1]===e)));
+const saveBad=()=>{ls.set("vokscot-bad",[...bad]);$("sbad").textContent=bad.size};
+
+/* trainer */
+const MODES=[...ORDER.map(b=>[b,`Block ${b} · ${BLOCKS[b]}`]),["ALL","Alles gemischt (247)"],["SIM","Prüfungssimulation (60)"],["BAD","Fehlerstapel"]];
+$("mode").innerHTML=MODES.map(m=>`<option value="${m[0]}">${esc(m[1])}</option>`).join("");
+let mode="A",deck=[],ok=0,shown=false;
+const build=()=>{let ids;
+ if(mode==="ALL")ids=shuf(main);else if(mode==="SIM")ids=SIM.slice();else if(mode==="BAD")ids=shuf(V.map((v,i)=>i).filter(i=>bad.has(V[i][1])));else ids=shuf(V.map((v,i)=>i).filter(i=>V[i][0]===mode));
+ deck=ids;ok=0;show()};
+const show=()=>{shown=false;$("b1").hidden=false;$("b2").hidden=true;$("cen").textContent="";$("calt").textContent="";
+ $("sleft").textContent=deck.length;$("sok").textContent=ok;saveBad();
+ if(!deck.length){$("cmeta").textContent="";$("cde").innerHTML=mode==="BAD"?'<span class="done">Fehlerstapel leer. Stark!</span>':'<span class="done">Stapel geschafft.</span>';
+  $("cen").textContent=bad.size&&mode!=="BAD"?`Im Fehlerstapel liegen ${bad.size} Wörter.`:"";$("b1").hidden=true;return}
+ const i=deck[0];$("cmeta").textContent=`Block ${V[i][0]} · ${BLOCKS[V[i][0]]}`;$("cde").textContent=V[i][2]};
+const reveal=()=>{if(!deck.length||shown)return;shown=true;const i=deck[0];$("cen").textContent=V[i][1];const a=alts(i);$("calt").textContent=a.length?`Auch richtig: ${a.join(", ")}`:"";$("b1").hidden=true;$("b2").hidden=false;$("bok").focus()};
+const answer=g=>{if(!shown)return;const i=deck.shift();
+ if(g){ok++;if(mode==="BAD")bad.delete(V[i][1])}
+ else{bad.add(V[i][1]);deck.splice(Math.min(3,deck.length),0,i)}
+ show();$("show").focus()};
+$("mode").onchange=e=>{mode=e.target.value;ls.set("vokscot-mode",mode);build()};
+$("show").onclick=reveal;$("bok").onclick=()=>answer(true);$("bno").onclick=()=>answer(false);
+$("clr").onclick=()=>{bad.clear();saveBad();if(mode==="BAD")build()};
+addEventListener("keydown",e=>{if(/INPUT|SELECT|TEXTAREA/.test(e.target.tagName))return;
+ if(e.key===" "&&!shown&&deck.length){e.preventDefault();reveal()}
+ else if(shown&&(e.key==="j"||e.key==="ArrowRight")){e.preventDefault();answer(true)}
+ else if(shown&&(e.key==="n"||e.key==="ArrowLeft")){e.preventDefault();answer(false)}});
+mode=ls.get("vokscot-mode","A");if(!MODES.some(m=>m[0]===mode))mode="A";$("mode").value=mode;build();
+
+/* timer */
+let T=ls.get("vokscot-timer",{acc:0,since:null});
+const el=()=>T.acc+(T.since?Date.now()-T.since:0);
+const tick=()=>{const ms=Math.max(0,3600000-el()),m=Math.floor(ms/60000),s=Math.floor(ms%60000/1000);
+ $("clock").textContent=`${String(m).padStart(2,"0")}:${String(s).padStart(2,"0")}`;
+ const min=el()/60000;document.querySelectorAll(".ph").forEach(p=>{const q=PLAN[p.dataset.k];p.classList.toggle("on",(T.since||T.acc>0)&&min>=q[0]&&min<q[1])});
+ $("tgo").textContent=T.since?"Pause":(T.acc?"Weiter":"Timer starten")};
+$("tgo").onclick=()=>{if(T.since){T.acc+=Date.now()-T.since;T.since=null}else T.since=Date.now();ls.set("vokscot-timer",T);tick()};
+$("treset").onclick=()=>{T={acc:0,since:null};ls.set("vokscot-timer",T);tick()};
+const clk=setInterval(tick,1000);tick();
+
+addEventListener("claude:export",e=>e.detail.setRows("#blocks table",V.map(v=>({Block:BLOCKS[v[0]],Deutsch:v[2],Englisch:v[1]}))));
+}
+</script>
+</body>
+</html>
