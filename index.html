@@ -123,7 +123,7 @@ td.sol{border-left:2px dashed var(--mut);font-weight:700;color:var(--blue);width
 </div>
 </div>
 </header>
-<nav><div class="scroll"><a href="#strategie">Strategie</a><a href="#boegen">Runde 1 Tandembögen</a><a href="#runde2">Runde 2 Verwechslungen</a><a href="#simulation">Prüfungssimulation</a><a href="#loesung">Musterlösung</a></div></nav>
+<nav><div class="scroll"><a href="#strategie">Strategie</a><a href="#boegen">Runde 1 Tandembögen</a><a href="#runde2">Runde 2 Fehler und Verwechslungen</a><a href="#simulation">Prüfungssimulation</a><a href="#loesung">Musterlösung</a></div></nav>
 
 <section id="strategie"><div class="wrap">
 <h2>Warum diese Strategie</h2>
@@ -145,10 +145,18 @@ td.sol{border-left:2px dashed var(--mut);font-weight:700;color:var(--blue);width
 
 <section id="runde2" class="pb"><div class="wrap">
 <h2>Runde 2 · Fehlerstapel und Verwechslungsgefahr</h2>
-<p style="max-width:70ch">Wähle im Trainer den Fehlerstapel und geh ihn durch, bis er leer ist. Danach sprich die folgenden Paare laut durch. Wenn der Lehrer das deutsche Wort nennt, ist meist jede der beiden Antworten richtig, aber du solltest den Unterschied kennen.</p>
-<table><thead><tr><th>Deutsch</th><th>Englisch 1</th><th>Englisch 2</th></tr></thead><tbody id="conf"></tbody></table>
-<h3 style="margin-top:26px">Falsche Freunde und Stolperfallen</h3>
-<table><tbody id="false"></tbody></table>
+<p style="max-width:70ch">Runde 2 hat drei Schritte. Zuerst übst du nur die Wörter, die du in Runde 1 nicht wusstest. Danach ordnest du ähnliche Wörter richtig zu, und zum Schluss prüfst du dich bei falschen Freunden.</p>
+<h3 style="margin-top:22px">Schritt 1 · Dein Fehlerstapel (<span id="badn">0</span> Wörter)</h3>
+<p class="note">Hier landet jedes Wort, bei dem du in Runde 1 auf ✗ oder im Trainer auf „Nicht gewusst“ geklickt hast. Sag das englische Wort laut, klick auf die unscharfe Lösung zum Prüfen und dann auf „Sitzt jetzt“. Das Wort verschwindet aus dem Stapel. Du kannst den Stapel stattdessen auch oben im Trainer als Karten durchgehen.</p>
+<div class="row noprint"><button id="badtrain">Fehlerstapel im Trainer üben</button></div>
+<div class="hide" id="badwrap"><table><tbody id="badlist"></tbody></table></div>
+<h3 style="margin-top:26px">Schritt 2 · Ähnliche Wörter zuordnen</h3>
+<p class="note">Klick auf das englische Wort, das zur Beschreibung passt. Grün heißt richtig, rot heißt falsch. Beim Lehrer zählt meist jede der beiden Antworten, aber so sitzt der Unterschied.</p>
+<table><tbody id="conf"></tbody></table>
+<div class="row noprint"><span class="score" id="cscore"></span><button class="sec" id="creset">Zuordnung neu starten</button></div>
+<h3 style="margin-top:26px">Schritt 3 · Falsche Freunde und Stolperfallen</h3>
+<p class="note">Überleg zuerst, was das Wort bedeutet, dann klick auf die unscharfe Erklärung.</p>
+<div class="hide"><table><tbody id="false"></tbody></table></div>
 </div></section>
 
 <section id="simulation" class="pb"><div class="wrap">
@@ -542,9 +550,28 @@ $("blocks").addEventListener("click",e=>{const s=e.target.closest("td.sol span")
 $("tog").onclick=()=>{const h=$("blocks").classList.toggle("hide");$("tog").textContent=h?"Alle Lösungen zeigen":"Lösungen verdecken"};
 $("tog2").onclick=()=>{const h=$("solwrap").classList.toggle("hide");$("tog2").textContent=h?"Musterlösung aufdecken":"Musterlösung verdecken"};
 
-/* confusions */
-$("conf").innerHTML=CONF.map(c=>`<tr><td><b>${esc(c[0])}</b></td><td><b>${esc(c[1])}</b><br><span class="note">${esc(c[2])}</span></td><td><b>${esc(c[3])}</b><br><span class="note">${esc(c[4])}</span></td></tr>`).join("");
-$("false").innerHTML=FALSE.map(f=>`<tr><td style="width:35%"><b>${esc(f[0])}</b></td><td>${esc(f[1])}</td></tr>`).join("");
+/* confusions quiz */
+let CQ=[];CONF.forEach((c,k)=>{CQ.push([k,c[2],c[1]]);CQ.push([k,c[4],c[3]])});
+CQ=shuf(CQ,rnd);
+const drawConf=()=>{$("conf").innerHTML=CQ.map((q,j)=>{const c=CONF[q[0]];const o=j%2?[c[3],c[1]]:[c[1],c[3]];
+ return `<tr id="cq${j}"><td><b>${esc(c[0])}</b><br><span class="note">${esc(q[1])}</span></td><td class="mk">${o.map(w=>`<button class="sec cq" data-j="${j}" data-w="${esc(w)}" style="margin:2px">${esc(w)}</button>`).join("")}</td></tr>`}).join("");$("cscore").textContent=""};
+let cres={};
+drawConf();
+$("conf").addEventListener("click",e=>{const b=e.target.closest("button.cq");if(!b)return;const j=+b.dataset.j,q=CQ[j],right=b.dataset.w===q[2];
+ if(cres[j]===undefined)cres[j]=right;
+ b.style.background=right?"var(--ok)":"var(--red)";b.style.color="#fff";b.style.borderColor="transparent";
+ const done=Object.keys(cres).length,r=Object.values(cres).filter(Boolean).length;
+ $("cscore").textContent=`${r} von ${done} beim ersten Versuch richtig`+(done===CQ.length?" · fertig":"")});
+$("creset").onclick=()=>{cres={};drawConf()};
+$("false").innerHTML=FALSE.map(f=>`<tr><td style="width:35%"><b>${esc(f[0])}</b></td><td class="sol" style="font-weight:400;color:inherit"><span>${esc(f[1])}</span></td></tr>`).join("");
+$("false").addEventListener("click",e=>{const s=e.target.closest("td.sol span");if(s)s.classList.toggle("r")});
+
+/* Fehlerstapel list */
+function renderBad(){const ids=V.map((v,i)=>i).filter(i=>bad.has(V[i][1]));$("badn").textContent=ids.length;
+ $("badlist").innerHTML=ids.length?ids.map(i=>`<tr><td>${esc(V[i][2])}</td><td class="sol"><span>${esc(V[i][1])}</span></td><td class="mk"><button class="ok fix" data-i="${i}" style="min-height:40px">Sitzt jetzt</button></td></tr>`).join(""):'<tr><td class="note">Der Fehlerstapel ist leer. Klick in Runde 1 auf ✗ oder im Trainer auf „Nicht gewusst“, dann erscheinen die Wörter hier.</td></tr>'}
+$("badlist").addEventListener("click",e=>{const s=e.target.closest("td.sol span");if(s)s.classList.toggle("r");
+ const f=e.target.closest("button.fix");if(f){const en=V[f.dataset.i][1];bad.delete(en);if(marks[en]==="0"){delete marks[en];ls.set("vokscot-marks",marks);paintMarks()}saveBad()}});
+$("badtrain").onclick=()=>{$("mode").value="BAD";$("mode").dispatchEvent(new Event("change"));$("tr").scrollIntoView({behavior:"smooth"})};
 
 /* simulation */
 $("sim").innerHTML=SIM.map((i,k)=>`<tr id="sr${k}"><td class="n">${k+1}</td><td>${esc(V[i][2])}</td><td class="wl"><input class="ans" id="sim${k}" autocomplete="off" autocapitalize="off" spellcheck="false" lang="en" aria-label="Antwort ${k+1}"><div class="fb"></div></td></tr>`).join("");
@@ -554,7 +581,7 @@ $("solwrap").addEventListener("click",e=>{const s=e.target.closest("td.sol span"
 /* storage */
 const ls={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
 let bad=new Set(ls.get("vokscot-bad",[]).filter(e=>V.some(v=>v[1]===e)));
-const saveBad=()=>{ls.set("vokscot-bad",[...bad]);$("sbad").textContent=bad.size};
+const saveBad=()=>{ls.set("vokscot-bad",[...bad]);$("sbad").textContent=bad.size;renderBad()};
 
 /* marks */
 let marks=ls.get("vokscot-marks",{});
